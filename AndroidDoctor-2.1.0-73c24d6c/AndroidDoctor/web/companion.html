@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>طبيب الأندرويد — الاختبارات</title>
+<style>
+  :root{ --bg:#0d151d; --panel:#141f2a; --line:#243342; --ink:#e7eef5; --muted:#93a4b6; --accent:#14b8a6; --ok:#22c55e; --bad:#f87171; }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI",Tahoma,Arial,sans-serif; line-height:1.7; padding:14px 12px 40px}
+  header{display:flex; flex-direction:column; gap:2px; margin-bottom:12px}
+  header b{font-size:17px}
+  header span{font-size:12px; color:var(--muted)}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:10px}
+  .card h3{margin:0 0 2px; font-size:14px}
+  .card p{margin:0 0 10px; font-size:12px; color:var(--muted); line-height:1.8}
+  .btns{display:flex; gap:8px}
+  .btns button{flex:1; height:52px; border-radius:11px; border:1px solid var(--line); background:#16212c; color:var(--ink); font-size:14px; font-weight:600}
+  .btns button.ok.on{background:#12332a; border-color:var(--ok); color:#6ee7b7}
+  .btns button.bad.on{background:#3a1c1c; border-color:var(--bad); color:#f9a8a8}
+  .btns button.na.on{background:#1b2733; border-color:#8b9aa8; color:#c2d0de}
+  .note{font-size:12px; color:var(--muted); text-align:center; margin-top:10px}
+  .err{background:#3a1c1c; border-color:#7f2b2b; color:#f9a8a8}
+  .spin{display:inline-block; width:12px; height:12px; border:2px solid var(--muted); border-top-color:transparent; border-radius:50%; animation:sp .8s linear infinite; vertical-align:-2px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header>
+  <b>طبيب الأندرويد — اختبارات الموبايل</b>
+  <span id="meta">بيحمّل…</span>
+</header>
+<div id="list"></div>
+<div class="note" id="note"></div>
+
+<script>
+(function () {
+  'use strict';
+  var K = new URLSearchParams(location.search).get('k') || '';
+  var phase = 'before';
+
+  function esc(v) {
+    return String(v === null || v === undefined ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function post(path, body) {
+    return fetch(path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-AndroidDoctor': '1' },
+      body: JSON.stringify(body)
+    }).then(function (r) { return r.json(); });
+  }
+
+  function render(data) {
+    var res = data.results || {};
+    var html = '';
+    (data.defs || []).forEach(function (d) {
+      var v = res[d.id] || 'na';
+      html += '<div class="card" data-id="' + esc(d.id) + '">' +
+        '<h3>' + esc(d.label) + '</h3>' +
+        '<p>' + esc(d.hint) + '</p>' +
+        '<div class="btns">' +
+        '<button class="ok' + (v === 'pass' ? ' on' : '') + '" data-v="pass">نجح</button>' +
+        '<button class="bad' + (v === 'fail' ? ' on' : '') + '" data-v="fail">فشل</button>' +
+        '<button class="na' + (v === 'na' ? ' on' : '') + '" data-v="na">مااتعملش</button>' +
+        '</div></div>';
+    });
+    document.getElementById('list').innerHTML = html || '<div class="card err">مفيش اختبارات معرّفة.</div>';
+    Array.prototype.forEach.call(document.querySelectorAll('.card[data-id]'), function (card) {
+      Array.prototype.forEach.call(card.querySelectorAll('button'), function (b) {
+        b.onclick = function () {
+          var id = card.getAttribute('data-id');
+          Array.prototype.forEach.call(card.querySelectorAll('button'), function (x) { x.classList.remove('on'); });
+          b.classList.add('on');
+          post('/api/companion/result', { k: K, id: id, value: b.getAttribute('data-v') })
+            .then(function (r) {
+              document.getElementById('note').textContent = r.ok ? 'اتحفظ على الكمبيوتر.' : ('مش اتحفظ: ' + (r.error || ''));
+            })
+            .catch(function () { document.getElementById('note').textContent = 'مش قادر أوصل للكمبيوتر. اتأكد إن الكابل متوصل.'; });
+        };
+      });
+    });
+    phase = data.phase || 'before';
+    var p = (phase === 'after') ? 'بعد الصيانة' : 'قبل الصيانة';
+    document.getElementById('meta').textContent = 'أمر شغل ' + (data.workOrder || '') + ' — ' + p + (data.customer ? (' — ' + data.customer) : '');
+  }
+
+  function load() {
+    post('/api/companion/session', { k: K }).then(function (r) {
+      if (!r.ok) {
+        document.getElementById('list').innerHTML = '<div class="card err">' + esc(r.error || 'اللينك مش صالح.') + '</div>';
+        document.getElementById('meta').textContent = '';
+        return;
+      }
+      render(r);
+    }).catch(function () {
+      document.getElementById('list').innerHTML = '<div class="card err">مش قادر أوصل للأداة على الكمبيوتر. سيب الكابل متوصل وافتح اللينك تاني.</div>';
+    });
+  }
+
+  load();
+  setInterval(load, 15000);
+})();
+</script>
+</body>
+</html>

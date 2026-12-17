@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طبيب الأندرويد</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">AD</span>
+    <div class="brand-text">
+      <strong>طبيب الأندرويد</strong>
+      <span class="ver" id="appVersion">v1.0.0</span>
+    </div>
+  </div>
+  <div class="chips">
+    <div class="chip" id="deviceChip" title="الجهاز الموصول">
+      <span class="dot off" id="devDot"></span>
+      <span id="devText">مفيش جهاز موصول</span>
+    </div>
+    <div class="chip" id="adbChip" title="حالة ADB">
+      <span class="dot off" id="adbDot"></span>
+      <span id="adbText">ADB</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="apps">التطبيقات وAPK</button>
+  <button class="tab" data-tab="scan">فحص الإعلانات</button>
+  <button class="tab" data-tab="ai">فحص AI</button>
+  <button class="tab" data-tab="files">الملفات والاسترجاع</button>
+  <button class="tab" data-tab="transfer">نقل البيانات بين جهازين</button>
+  <button class="tab" data-tab="diag">فحص الجهاز</button>
+  <button class="tab" data-tab="desk">وضع الديسكتوب</button>
+  <button class="tab" data-tab="backup">النسخ والاستعادة</button>
+  <button class="tab" data-tab="tools">أدوات</button>
+</nav>
+
+<main class="layout">
+
+  <aside class="panel actions-panel">
+    <h2 class="panel-title">العمليات</h2>
+    <div class="actions" id="actions"></div>
+    <div class="actions-hint" id="actionsHint"></div>
+  </aside>
+
+  <section class="panel center-panel">
+    <div class="center-head">
+      <h2 class="panel-title" id="centerTitle">التطبيقات وAPK</h2>
+      <div class="center-tools">
+        <input type="search" id="searchBox" class="search" placeholder="ابحث باسم التطبيق أو معرف الحزمة">
+        <select id="filterBox" class="select">
+          <option value="all">الكل</option>
+          <option value="third">تطبيقات المستخدم</option>
+          <option value="system">تطبيقات النظام</option>
+          <option value="review">محتاج مراجعة</option>
+          <option value="disabled">المجمّدة</option>
+          <option value="blocked">قائمة الحظر</option>
+        </select>
+        <span class="count" id="rowCount">0</span>
+      </div>
+    </div>
+
+    <div class="view" id="viewApps">
+      <div class="rulebar">قاعدة ثابتة: الأداة مش بتعرض تعطيل اللانشر، ولا الاتصال، ولا واجهة النظام، ولا أي حزمة في تصنيف «متعطلهوش» — بتمنعها من الأساس.</div>
+      <div class="table-wrap">
+        <table class="grid" id="appsTable">
+          <thead>
+            <tr>
+              <th class="c-check"><input type="checkbox" id="checkAll"></th>
+              <th class="c-app">التطبيق ومعرف الحزمة</th>
+              <th class="c-susp">الاشتباه</th>
+              <th class="c-ev">الأدلة</th>
+              <th class="c-flag">النافذة العائمة</th>
+              <th class="c-flag">تسهيل الاستخدام</th>
+              <th class="c-time">آخر نشاط</th>
+              <th class="c-state">الحالة</th>
+              <th class="c-inst">التثبيت</th>
+            </tr>
+          </thead>
+          <tbody id="appsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="view hidden" id="viewScan">
+      <div class="tool-card ev-card">
+        <h3>سجل ظهور الإعلانات <span class="muted" id="evCount"></span></h3>
+        <p class="tool-note">كل سطر بيقول التطبيق ووقت ظهوره، والدليل: «مقيس» يعني النظام قال إن التطبيق ده كان في المقدمة وقت الفحص، و«مستنتج» يعني ترشيح من الصلاحيات والسلوك ومش دليل.</p>
+        <div class="tool-row"><button class="btn tiny" id="evRefresh">تحديث السجل</button></div>
+        <div class="ev-list" id="evList"><div class="empty">لسه مفيش سجل. شغّل الفحص.</div></div>
+      </div>
+
+      <div class="scan-bar">
+        <span id="scanStatus">الفحص متوقف</span>
+        <span class="scan-timer" id="scanTimer"></span>
+        <button class="btn tiny danger" id="btnCapture">التقاط الإعلان الآن</button>
+        <span class="legend">متثبت مع النظام ≠ مشبوه. الأدلة بتتقرأ مع بعض، مش من عمود واحد.</span>
+      </div>
+      <div class="suspects" id="suspects"></div>
+      <div class="table-wrap">
+        <table class="grid" id="scanTable">
+          <thead>
+            <tr>
+              <th class="c-check"><input type="checkbox" id="checkAllScan"></th>
+              <th class="c-app">التطبيق ومعرف الحزمة</th>
+              <th class="c-susp">الاشتباه</th>
+              <th class="c-ev">الأدلة</th>
+              <th class="c-flag">النافذة العائمة</th>
+              <th class="c-flag">تسهيل الاستخدام</th>
+              <th class="c-time">آخر نشاط</th>
+              <th class="c-state">الحالة</th>
+              <th class="c-inst">التثبيت</th>
+            </tr>
+          </thead>
+          <tbody id="scanBody"></tbody>
+        </table>
+        <div class="empty" id="scanEmpty">لسه مفيش فحص. اضغط «ابدأ الفحص» وسيب الموبايل شغال على الإعلان اللي بيطلع.</div>
+      </div>
+      <details class="limits" id="limitsBox">
+        <summary>إيه اللي الأداة مش شايفاه (اقرا ده قبل ما تطمن لنتيجة نضيفة)</summary>
+        <ul id="limitsList"></ul>
+      </details>
+    </div>
+
+    <div class="view hidden" id="viewAi">
+      <div class="ai-banner">
+        <strong>فحص AI = رأي موديل، مش دليل.</strong>
+        الأداة بتبني ملف أدلة من حالة الجهاز (اسم الحزمة، الصلاحيات، وقت التثبيت، الظهور في المقدمة، الاستهلاك) وتبعته لموديل لغوي، والموديل بيرجع حكم وسببه.
+        اللي بيتبعت: أسماء حزم وصلاحيات وأرقام بس — مفيش رسايل ولا ملفات ولا جهات اتصال.
+      </div>
+      <div class="ai-grid">
+        <div class="ai-card" id="aiSettingsCard">
+          <h3>إعدادات المفتاح</h3>
+          <div id="aiSettingsBody"></div>
+        </div>
+        <div class="ai-card" id="aiResultsCard">
+          <h3>نتايج الفحص <span class="muted" id="aiCount"></span></h3>
+          <div id="aiResultsBody"><div class="empty">لسه مفيش نتايج. اضغط «ابدأ فحص AI».</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="view hidden" id="viewFiles">
+      <div class="files-cols">
+        <div class="files-col">
+          <h3>المحذوفة (ينفع ترجعها)</h3>
+          <div id="historyList" class="list"></div>
+        </div>
+        <div class="files-col">
+          <h3>نسخ APK على الكمبيوتر</h3>
+          <div id="apkList" class="list"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="view hidden" id="viewTransfer">
+      <div class="xfer-wrap">
+
+        <div class="xfer-devices">
+          <div class="xfer-dev">
+            <div class="xd-head">من — الجهاز القديم</div>
+            <select class="select xd-select" id="xferFromSel"></select>
+            <div class="xd-meta" id="xferFromMeta">مستني الأجهزة…</div>
+          </div>
+          <button class="xfer-swap" id="xferSwap" title="اعكس الجهازين">⇄</button>
+          <div class="xfer-dev">
+            <div class="xd-head">إلى — الجهاز الجديد</div>
+            <select class="select xd-select" id="xferToSel"></select>
+            <div class="xd-meta" id="xferToMeta">مستني الأجهزة…</div>
+          </div>
+        </div>
+
+        <div class="xfer-note">
+          <strong>الملفات بتتنسخ، مش بتتمسح.</strong>
+          الجهاز القديم ما بيتغيرش فيه حاجة خالص. والملفات بتوصل للجهاز الجديد في فولدر جديد اسمه
+          <span class="ltr">AndroidDoctor-Transfer-التاريخ</span>
+          جوه الذاكرة، فمفيش صورة ولا ملف عندك على الجديد بيتكتب فوقه.
+        </div>
+
+        <div class="xfer-cats-head">
+          <h3>هتنقل إيه؟</h3>
+          <button class="btn tiny" id="xferScanBtn">افحص الأحجام</button>
+          <button class="btn tiny" id="xferCheckAll">تحديد الكل</button>
+          <button class="btn tiny" id="xferDiagBtn">فحص الإعداد</button>
+        </div>
+        <div class="xfer-cats" id="xferCats">
+          <div class="empty">اختار الجهاز القديم الأول عشان تظهر الأحجام.</div>
+        </div>
+
+        <details class="xfer-unsupported">
+          <summary>حاجات مش بتتنقل من هنا — وليه (اقراها قبل ما تعتمد على الأداة)</summary>
+          <ul id="xferUnsupported">
+            <li><b>جهات الاتصال:</b> مفيش أمر ADB رسمي يقراها من غير تدخل جوه تطبيق جهات الاتصال نفسه. أسهل طريق: من تطبيق جهات الاتصال اختار «استيراد وتصدير» ثم «تصدير لملف VCF» على الذاكرة، وانقل الملف ده بالطريقة اللي فوق واستورده على الجهاز الجديد.</li>
+            <li><b>الرسائل وسجل المكالمات:</b> متخزنة جوه بيانات تطبيق الرسائل، والوصول ليها من الكمبيوتر محتاج كسر عزل التطبيقات — الأداة مش بتعمل ده.</li>
+            <li><b>محادثات واتساب نفسها:</b> الوسائط (صور وفيديو وصوت) بتتنقل عادي، لكن المحادثات محتاجة نسخة احتياطية من جوه واتساب نفسه.</li>
+            <li><b>بيانات التطبيقات وإعداداتها:</b> كل تطبيق بيعزل بياناته، وملف الـ APK بينقل التطبيق نفسه بس — مش حسابك ولا بياناتك جواه.</li>
+          </ul>
+        </details>
+
+        <div class="xfer-run" id="xferRun">
+          <div class="xfer-confirm hidden" id="xferConfirm">
+            <div class="xc-summary" id="xferConfirmText"></div>
+            <div class="xc-actions">
+              <button class="btn primary" id="xferConfirmGo">تأكيد وابدأ</button>
+              <button class="btn" id="xferConfirmCancel">إلغاء</button>
+            </div>
+          </div>
+          <div class="xfer-runbar">
+            <button class="btn primary" id="xferStart">ابدأ النقل</button>
+            <button class="btn danger" id="xferCancel" disabled>إيقاف</button>
+            <div class="xfer-progress">
+              <div class="xfer-bar"><span id="xferBarFill"></span></div>
+              <span class="xfer-pct ltr" id="xferPct">0%</span>
+            </div>
+          </div>
+          <div class="xfer-msg" id="xferMsg">اختار الجهازين، وحدد اللي عايز تنقله، وبعدين اضغط «ابدأ النقل».</div>
+          <div class="xfer-steps" id="xferSteps"></div>
+          <div class="xfer-log" id="xferLog"></div>
+        </div>
+
+        <details class="ios-box" id="iosBox">
+          <summary>الآيفون: إيه اللي ينفع في كل اتجاه، وإيه اللي مفيش له طريق</summary>
+          <div class="ios-body">
+            <div class="ios-scan">
+              <button class="btn tiny" id="iosScanBtn">افحص الآيفون الموصول</button>
+              <span class="ios-scan-note">قراءة بس — الأداة مش بتكتب جوه الآيفون.</span>
+              <div class="ios-scan-out" id="iosScanOut">لسه مفيش فحص.</div>
+            </div>
+
+            <div class="ios-bridge">
+              <div class="ib-head">من الآيفون إلى الجهاز الجديد — بخطوتين</div>
+              <ol class="ib-steps">
+                <li><b>على الكمبيوتر:</b> وصّل الآيفون، افتح قفله واضغط Trust، وبعدها انسخ الصور من
+                  <span class="ltr">This PC ← Apple iPhone ← Internal Storage ← DCIM</span>، أو استوردها بتطبيق Photos.
+                  دي خطوة ويندوز لوحدها — مش نقل مباشر بين الجهازين.</li>
+                <li><b>هنا:</b> اختار الفولدر اللي نسخته، واختار الجهاز اللي هيستقبل، واضغط «انسخ للجهاز».</li>
+              </ol>
+              <div class="ib-row">
+                <button class="btn tiny" id="iosPickBtn">اختار فولدر من الكمبيوتر</button>
+                <input type="text" class="ib-input ltr" id="iosFolderInput" placeholder="أو الصق مسار الفولدر هنا">
+                <span class="ib-path" id="iosPicked">مفيش فولدر مختار</span>
+              </div>
+              <div class="ib-row">
+                <span class="ib-dest">هيتنسخ على: <b id="iosDestLabel">—</b></span>
+                <button class="btn primary" id="iosCopyBtn" disabled>انسخ للجهاز</button>
+              </div>
+              <div class="ib-out" id="iosCopyOut"></div>
+            </div>
+
+            <div class="ios-cards">
+              <div class="ios-card">
+                <h4>أندرويد ← آيفون</h4>
+                <p class="ios-ok">الطريق الرسمي: تطبيق <b>Move to iOS</b> من آبل، وبيشتغل وقت إعداد الآيفون الجديد (واي فاي، أو كابل USB-C مباشر). لو الأندرويد نسخة 17 متوافقة، النقل بيتم من غير التطبيق.</p>
+                <p class="ios-no">الأداة مش بتكتب في نظام ملفات الآيفون العام. الكتابة المدعومة من ويندوز للآيفون محدودة بتطبيقات بتدعم File Sharing من آبل، ومش بتنقل صور.</p>
+                <p class="ios-src">support.apple.com/en-us/118670</p>
+              </div>
+
+              <div class="ios-card">
+                <h4>آيفون ← أندرويد</h4>
+                <p class="ios-ok"><b>لأي أندرويد (ومنهم Redmi Note 7 / أندرويد 10):</b> وقت إعداد الجهاز الجديد اختار «نسخ التطبيقات والبيانات»، ووصّل الآيفون بكابل أو استخدم تطبيق Android Switch. لازم تقفل iMessage على الآيفون الأول.</p>
+                <p class="ios-ok"><b>لو الأندرويد 17 على جهاز مدعوم:</b> فيه كمان نقل مدمج من آبل — الإعدادات ← عام ← نقل أو إعادة ضبط الآيفون ← Transfer to Android.</p>
+                <p class="ios-no">اللي تعمله الأداة هنا: تقرا صور وفيديو الآيفون اللي ويندوز شايفهم وتقولك العدد، وتنسخ فولدر جاهز على الموبايل.</p>
+                <p class="ios-src">support.google.com/android/answer/13626960 · support.apple.com/en-us/126058</p>
+              </div>
+
+              <div class="ios-card">
+                <h4>آيفون ← آيفون</h4>
+                <p class="ios-ok">الطريق الرسمي: Quick Start أو iCloud أثناء إعداد الجهاز الجديد.</p>
+                <p class="ios-no">من ويندوز مفيش نقل ملفات مختارة بين آيفونين. تطبيق Apple Devices بيعمل نسخة احتياطية كاملة ويرجّعها، وده بيستبدل الجهاز كله مش ملفات تختارها.</p>
+                <p class="ios-src">support.apple.com/en-us/120402</p>
+              </div>
+            </div>
+
+            <p class="ios-foot">قاعدة ثابتة: مفيش أي تجاوز لاقتران آبل أو عزل النظام. لو الجهاز مقفول أو مش موافق على «Trust»، الأداة بتقولك كده وبتقف. ولو الكتابة للآيفون محتاجة تطبيق بيدعم File Sharing، الطريق ده من تطبيق Apple Devices على ويندوز، مش من هنا.</p>
+          </div>
+        </details>
+
+        <details class="xfer-browse">
+          <summary>تصفح ملفات جهاز واحد (سحب ملف للكمبيوتر أو رفعه للموبايل)</summary>
+          <div class="transfer-bar">
+            <button class="btn tiny" id="btnUp">فوق</button>
+            <input type="text" class="path-input ltr" id="devicePath" value="/sdcard">
+            <button class="btn tiny" id="btnGo">فتح</button>
+          </div>
+          <div class="table-wrap">
+            <table class="grid" id="fsTable">
+              <thead><tr><th class="c-check"></th><th>الاسم</th><th class="c-date">التاريخ</th><th class="c-size">الحجم</th></tr></thead>
+              <tbody id="fsBody"></tbody>
+            </table>
+          </div>
+        </details>
+
+      </div>
+    </div>
+
+    <div class="view hidden" id="viewTools">
+      <div class="tools-wrap">
+
+        <div class="tool-card" id="cardKnox">
+          <h3>حظر باقات نوكس <span class="muted" id="knoxCount"></span></h3>
+          <p class="tool-note">الباقات دي بتاعت حماية سامسونج. حظرها بيفصل Secure Folder وخدمات Knox، وبيرجع بزرار واحد. لو فعّلت «يرجع يتحظر بعد الريستارت»، الأداة بتعيد الحظر أول ما تفتح والجهاز يوصل.</p>
+          <div class="tool-row">
+            <button class="btn primary" id="knoxBlock">احظر الباقات</button>
+            <button class="btn" id="knoxRestore">إرجاع الباقات</button>
+            <button class="btn tiny" id="knoxRefresh">تحديث القايمة</button>
+            <label class="toggle"><input type="checkbox" id="knoxAuto"> يترجع يتحظر تلقائي بعد الريستارت</label>
+          </div>
+          <div class="knox-list" id="knoxList"><div class="empty">لسه مفيش قراءة. اضغط «تحديث القايمة».</div></div>
+        </div>
+
+        <div class="tool-card" id="cardTime">
+          <h3>الوقت والتاريخ التلقائي</h3>
+          <p class="tool-note">للتابلت اللي مش شغال معاه نت أو شريحة. بيفعّل «الوقت تلقائي» و«المنطقة الزمنية تلقائي» من إعدادات النظام.</p>
+          <div class="tool-row">
+            <button class="btn primary" id="timeOn">فعّل التلقائي</button>
+            <button class="btn" id="timeOff">وقّفه</button>
+            <span class="tool-state" id="timeState">—</span>
+          </div>
+        </div>
+
+        <div class="tool-card" id="cardBatch">
+          <h3>تثبيت دفعة APK</h3>
+          <p class="tool-note">اختار أكتر من ملف مرة واحدة، والأداة بتثبتهم ورا بعض. لو التطبيق متقسم لملفات (split)، بتجمّعهم من نفس الفولدر وتثبتهم مع بعض.</p>
+          <div class="tool-row">
+            <button class="btn primary" id="batchPick">اختار ملفات APK</button>
+            <button class="btn" id="batchInstall" disabled>ثبّت المختار</button>
+            <span class="tool-state" id="batchState">مفيش ملفات مختارة</span>
+          </div>
+          <div class="batch-list" id="batchList"></div>
+        </div>
+
+        <div class="tool-card" id="cardSamsung">
+          <h3>تحديثات سامسونج <span class="muted" id="samState"></span></h3>
+          <p class="tool-note">بيقفل التحديث التلقائي للنظام (OTA) على أجهزة سامسونج، ويرجّعه. مفيد وقت الصيانة عشان الجهاز مايعملش تحديث في نص الشغل.</p>
+          <div class="tool-row">
+            <button class="btn primary" id="samOff">اقفل التحديث التلقائي</button>
+            <button class="btn" id="samOn">افتحه تاني</button>
+            <span class="tool-state" id="samNote">—</span>
+          </div>
+        </div>
+
+        <div class="tool-card" id="cardXapk">
+          <h3>تثبيت XAPK / APKS</h3>
+          <p class="tool-note">الحزم المقسّمة (XAPK أو APKS) بتتفك وتتثبت بأمر install-multiple، وملفات obb بتتنقل لمكانها على الجهاز.</p>
+          <div class="tool-row">
+            <button class="btn primary" id="xapkPick">اختار حزمة XAPK</button>
+            <span class="tool-state" id="xapkState">—</span>
+          </div>
+        </div>
+
+        <div class="tool-card" id="cardCompanion">
+          <h3>التطبيق المساعد على الموبايل</h3>
+          <p class="tool-note">بيفتح صفحة الاختبارات (لمس، صوت، مايك، أزرار) في متصفح الموبايل نفسه، والفني بيسجل النتيجة من على الجهاز. مش محتاج تثبيت أي تطبيق: الصفحة بتوصل من الكمبيوتر عن طريق adb reverse.</p>
+          <div class="tool-row">
+            <button class="btn primary" id="compOpen">افتح الاختبارات على الموبايل</button>
+            <span class="tool-state" id="compState">—</span>
+          </div>
+          <div class="comp-link hidden" id="compLink"></div>
+        </div>
+
+        <div class="tool-card" id="cardLog">
+          <h3>سجل العمليات <span class="muted" id="logCount"></span></h3>
+          <p class="tool-note">كل حاجة الأداة عملتها، بوقتها. ده اللي تقرا منه إيه اللي اتنفذ فعلاً وإيه اللي فشل.</p>
+          <div class="tool-row">
+            <button class="btn tiny" id="logRefresh">تحديث</button>
+            <button class="btn tiny" id="logCopy">نسخ السجل</button>
+          </div>
+          <div class="oplog" id="oplog"></div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <div class="view hidden" id="viewDiag">
+      <div class="tools-wrap">
+
+        <div class="tool-card" id="cardWo">
+          <h3>أمر الشغل <span class="muted ltr" id="woNumber"></span></h3>
+          <p class="tool-note">البيانات دي بتطلع في أول التقرير. اكتبها مرة واحدة قبل الفحص.</p>
+          <div class="wo-grid">
+            <label>اسم العميل<input class="inp" id="woCustomer" autocomplete="off"></label>
+            <label>رقم التليفون<input class="inp ltr" id="woPhone" inputmode="tel" autocomplete="off"></label>
+            <label>اسم الفني<input class="inp" id="woTech" autocomplete="off"></label>
+            <label class="wide">الشكوى اللي بيقولها العميل<input class="inp" id="woProblem" autocomplete="off"></label>
+            <label class="wide">حالة الجهاز عند الاستلام<input class="inp" id="woCondition" autocomplete="off" placeholder="مثال: شاشة متكسرة من فوق، الجهاز بيفتح"></label>
+          </div>
+          <div class="tool-row">
+            <button class="btn primary" id="woSave">حفظ بيانات الأمر</button>
+            <button class="btn" id="woNew">أمر شغل جديد</button>
+            <span class="tool-state" id="woState">—</span>
+          </div>
+        </div>
+
+        <div class="tool-card" id="cardRun">
+          <h3>الفحص الآلي</h3>
+          <p class="tool-note">الفحص بيقرا من الجهاز نفسه عبر ADB. أي بند ADB مش قادر يقيسه بيتكتب «مش مقيس» مع السبب — ومش بيتحسب سليم.</p>
+          <div class="tool-row">
+            <button class="btn primary" id="diagBefore">افحص قبل الصيانة</button>
+            <button class="btn" id="diagAfter">افحص بعد الصيانة</button>
+            <button class="btn" id="diagReport">تقرير PDF</button>
+            <span class="tool-state" id="diagState">—</span>
+          </div>
+          <div class="diag-tabs" id="diagTabs">
+            <button class="dtab active" data-phase="before">قبل الصيانة</button>
+            <button class="dtab" data-phase="after">بعد الصيانة</button>
+          </div>
+          <div class="diag-sum" id="diagSum"></div>
+          <div class="diag-sections" id="diagSections"><div class="empty">لسه مفيش فحص. اضغط «افحص قبل الصيانة».</div></div>
+        </div>
+
+        <div class="tool-card" id="cardManual">
+          <h3>اختبارات بيد الفني <span class="muted" id="manualCount"></span></h3>
+          <p class="tool-note">اللمس والصوت والمايك والأزرار مش حاجة ADB بيقيسها. سجّل النتيجة بنفسك بعد ما تجربها على الجهاز.</p>
+          <div class="manual-list" id="manualList"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="view hidden" id="viewDesk">
+      <div class="tools-wrap">
+
+        <div class="tool-card" id="cardMirror">
+          <h3>مرآة الشاشة <span class="muted" id="mirrorVer"></span></h3>
+          <p class="tool-note">شاشة الموبايل بتظهر في نافذة على الكمبيوتر، وتتحكم فيها بالماوس والكيبورد. المرآة بتشتغل ببرنامج scrcpy المجاني، ولازم يكون موجود مرة واحدة جوه فولدر الأداة.</p>
+          <div class="tool-row">
+            <button class="btn primary" id="mirrorStart">شغّل المرآة</button>
+            <button class="btn" id="mirrorStop">اقفل المرآة</button>
+            <select class="select" id="mirrorQuality">
+              <option value="1024">جودة خفيفة (1024)</option>
+              <option value="1280" selected>جودة متوسطة (1280)</option>
+              <option value="1600">جودة عالية (1600)</option>
+            </select>
+            <label class="toggle"><input type="checkbox" id="mirrorAudio" checked> الصوت كمان</label>
+            <label class="toggle"><input type="checkbox" id="mirrorOff"> اقفل شاشة الموبايل</label>
+            <span class="tool-state" id="mirrorState">—</span>
+          </div>
+          <div class="desk-missing hidden" id="mirrorMissing">
+            <b>scrcpy مش موجود على الجهاز.</b>
+            <p>نزّله مرة واحدة من صفحة التحميل الرسمية، وفك الضغط، وحط الفولدر باسم <span class="ltr">scrcpy</span> جوه فولدر طبيب الأندرويد (جنب <span class="ltr">start.bat</span>)، وبعدها اقفل الأداة وافتحها تاني.</p>
+            <button class="btn" id="mirrorDownload">افتح صفحة التحميل</button>
+          </div>
+        </div>
+
+        <div class="tool-card" id="cardStats">
+          <h3>إحصائيات لايف <span class="muted" id="statsTs"></span></h3>
+          <div class="stats-grid" id="statsGrid"><div class="empty">وصّل جهاز عشان تظهر الأرقام.</div></div>
+        </div>
+
+        <div class="tool-card" id="cardToggles">
+          <h3>تحكم سريع</h3>
+          <div class="tg-grid" id="tgGrid"></div>
+          <div class="tool-row tg-sliders">
+            <label class="tg-slide">سطوع الشاشة <input type="range" id="brightRange" min="10" max="255" value="128"><button class="btn tiny" id="brightApply">تطبيق</button></label>
+            <label class="tg-slide">صوت الوسائط <input type="range" id="volRange" min="0" max="15" value="8"><button class="btn tiny" id="volApply">تطبيق</button></label>
+          </div>
+        </div>
+
+        <div class="tool-card" id="cardDeskApps">
+          <h3>مشغّل التطبيقات <span class="muted" id="deskAppsCount"></span></h3>
+          <div class="tool-row">
+            <input class="search" id="deskAppSearch" placeholder="ابحث باسم التطبيق">
+            <button class="btn tiny" id="deskAppsRefresh">تحديث القايمة</button>
+          </div>
+          <div class="desk-apps" id="deskAppsList"><div class="empty">لسه مفيش قراءة.</div></div>
+        </div>
+
+        <div class="tool-card" id="cardFiles">
+          <h3>مدير الملفات <span class="muted ltr" id="fmPath">/sdcard</span></h3>
+          <div class="tool-row">
+            <button class="btn tiny" id="fmUp">⬆ فوق</button>
+            <button class="btn tiny" id="fmRefresh">تحديث</button>
+            <button class="btn tiny" id="fmUpload">ارفع ملف من الكمبيوتر</button>
+            <button class="btn tiny" id="fmMkdir">فولدر جديد</button>
+          </div>
+          <div class="fm-list" id="fmList"><div class="empty">لسه مفيش قراءة.</div></div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <div class="view hidden" id="viewBackup">
+      <div class="tools-wrap">
+
+        <div class="tool-card" id="cardBackupNew">
+          <h3>نسخة احتياطية جديدة</h3>
+          <p class="tool-note">النسخة بتتحفظ في فولدر الأداة على الكمبيوتر بملف zip ورقم. التطبيقات بتتسحب كملفات APK وترجع تتثبت. جهات الاتصال والرسائل وسجل المكالمات بيتصدّروا للقراءة، ومحدوديتهم مكتوبة تحت كل عنصر.</p>
+          <div class="bk-picks" id="bkPicks">
+            <label class="bk-pick"><input type="checkbox" id="bkApps" checked><span><b>التطبيقات (APK)</b><i>سحب ملفات APK للتطبيقات اللي انت منزّلها، وترجع تتثبت على نفس الجهاز أو غيره.</i></span></label>
+            <label class="bk-pick"><input type="checkbox" id="bkContacts" checked><span><b>جهات الاتصال</b><i>بتتصدّر ملف VCF. لو أندرويد رفض القراءة لـ ADB، الأداة بتقولك تصدّرها من تطبيق جهات الاتصال.</i></span></label>
+            <label class="bk-pick"><input type="checkbox" id="bkSms"><span><b>الرسائل SMS</b><i>قراءة بس: الاستعادة محتاجة root أو إن تطبيق يبقى هو الافتراضي.</i></span></label>
+            <label class="bk-pick"><input type="checkbox" id="bkCalls"><span><b>سجل المكالمات</b><i>قراءة بس: الاستعادة محتاجة root.</i></span></label>
+          </div>
+          <div class="tool-row">
+            <button class="btn primary" id="bkRun">ابدأ النسخ</button>
+            <span class="tool-state" id="bkState">—</span>
+          </div>
+          <div class="bk-results" id="bkResults"></div>
+        </div>
+
+        <div class="tool-card" id="cardBackupList">
+          <h3>النسخ الموجودة <span class="muted" id="bkCount"></span></h3>
+          <div class="tool-row">
+            <button class="btn tiny" id="bkRefresh">تحديث</button>
+            <button class="btn tiny" id="bkImport">استيراد نسخة من الكمبيوتر</button>
+          </div>
+          <div class="bk-list" id="bkList"><div class="empty">لسه مفيش نسخ.</div></div>
+        </div>
+
+        <div class="tool-card" id="cardBackupRestore">
+          <h3>استعادة من نسخة</h3>
+          <p class="tool-note">اختار نسخة من القايمة فوق، وبعدها حدد إيه اللي ترجعه. التطبيقات بترجع تتثبت فعلاً. الباقي بيقولك بالظبط إيه اللي محتاج خطوة على الموبايل أو إيه اللي مش ممكن من غير root.</p>
+          <div class="tool-row">
+            <span class="tool-state" id="bkSel">مفيش نسخة مختارة</span>
+          </div>
+          <div class="bk-picks" id="bkRestorePicks">
+            <label class="bk-pick"><input type="checkbox" id="bkRApps" checked><span><b>إعادة تثبيت التطبيقات</b><i>بيثبت كل ملفات APK اللي في النسخة.</i></span></label>
+            <label class="bk-pick"><input type="checkbox" id="bkRContacts"><span><b>جهات الاتصال</b><i>بيرفع ملف VCF على الموبايل ويقولك خطوة الاستيراد من تطبيق جهات الاتصال.</i></span></label>
+            <label class="bk-pick"><input type="checkbox" id="bkRSms"><span><b>الرسائل</b><i>مش ممكنة من الكمبيوتر من غير root — هتقولك السبب.</i></span></label>
+            <label class="bk-pick"><input type="checkbox" id="bkRCalls"><span><b>سجل المكالمات</b><i>مش ممكنة من الكمبيوتر من غير root — هتقولك السبب.</i></span></label>
+          </div>
+          <div class="tool-row">
+            <button class="btn primary" id="bkRestore">ابدأ الاستعادة</button>
+            <span class="tool-state" id="bkRestoreState">—</span>
+          </div>
+          <div class="bk-results" id="bkRestoreResults"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="preview" id="preview">
+      <div class="preview-head">
+        <span>شاشة الموبايل</span>
+        <label class="toggle"><input type="checkbox" id="previewOn"> تحديث تلقائي</label>
+        <button class="btn tiny" id="previewNow">لقطة الآن</button>
+      </div>
+      <div class="preview-body">
+        <img id="previewImg" alt="شاشة الجهاز">
+        <div class="preview-empty" id="previewEmpty">اللقطة هتظهر هنا</div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel log-panel">
+    <h2 class="panel-title">سجل العمليات</h2>
+    <div class="log" id="log"></div>
+  </aside>
+
+</main>
+
+<footer class="bottombar">
+  <button class="bbtn" id="btnShutdown">إغلاق</button>
+  <button class="bbtn" id="btnExit">خروج</button>
+  <button class="bbtn" id="btnDetails">التفاصيل</button>
+  <button class="bbtn" id="btnSupport">موقع الأداة والدعم الفني</button>
+  <button class="bbtn" id="btnMaint">صيانة الهاتف</button>
+  <button class="bbtn" id="btnDark">الوضع الداكن</button>
+  <button class="bbtn" id="btnLog">سجل العمليات</button>
+  <button class="bbtn" id="btnUpdate">فحص التحديث</button>
+  <span class="spacer"></span>
+  <span class="foot-note">كل الأوامر بتتنفذ من الكمبيوتر — مفيش أي تطبيق بيتثبت على الموبايل</span>
+</footer>
+
+<div class="modal-backdrop hidden" id="modalBackdrop">
+  <div class="modal" id="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle"></h3>
+      <button class="x" id="modalClose">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

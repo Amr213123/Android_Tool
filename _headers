@@ -1,0 +1,28 @@
+# Cloudflare Pages headers for the AndroidDoctor landing page.
+# Docs: https://developers.cloudflare.com/pages/configuration/headers/
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin
+
+# The page itself: always revalidate so a new deploy shows up immediately.
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# The download: real zip content type, forced download, cacheable for a day.
+/*.zip
+  Content-Type: application/zip
+  Content-Disposition: attachment; filename="AndroidDoctor-2.1.0.zip"
+  Cache-Control: public, max-age=86400
+  X-Content-Type-Options: nosniff
+
+# Deploy notes are for the owner, not for visitors.
+/DEPLOY.md
+  X-Robots-Tag: noindex
+  Cache-Control: no-store

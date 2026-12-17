@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طبيب الأندرويد 2.1.0 | تحميل</title>
+<meta name="description" content="طبيب الأندرويد 2.1.0، أداة ويندوز لإدارة وصيانة هواتف أندرويد عبر USB: فحص وتقرير PDF، مرآة الشاشة، نقل الملفات، إدارة التطبيقات.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="طبيب الأندرويد 2.1.0">
+<meta property="og:description" content="أداة ويندوز لإدارة وصيانة هواتف أندرويد عبر USB.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M32 14c-9 0-15 7-15 16v10a6 6 0 0 0 6 6h18a6 6 0 0 0 6-6V30c0-9-6-16-15-16z' fill='none' stroke='%23a7f3d0' stroke-width='4'/%3E%3Ccircle cx='32' cy='33' r='4' fill='%23a7f3d0'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#070a12;
+    --panel:rgba(255,255,255,.035);
+    --panel-2:rgba(255,255,255,.055);
+    --line:rgba(255,255,255,.09);
+    --ink:#e9eef8;
+    --muted:#98a6bd;
+    --teal:#2dd4bf;
+    --teal-d:#0f766e;
+    --purple:#a78bfa;
+    --purple-d:#7c3aed;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Segoe UI","Noto Sans Arabic","Tahoma","Noto Naskh Arabic",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.75;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background:
+      radial-gradient(720px 460px at 88% -8%, rgba(45,212,191,.16), transparent 62%),
+      radial-gradient(680px 520px at 6% 2%, rgba(124,58,237,.20), transparent 65%),
+      radial-gradient(900px 700px at 50% 108%, rgba(15,118,110,.14), transparent 70%);
+    z-index:0;
+  }
+  .wrap{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:0 22px 64px}
+
+  /* ---------- top bar ---------- */
+  .top{display:flex;align-items:center;gap:12px;padding:26px 0 8px;flex-wrap:wrap}
+  .mark{
+    width:44px;height:44px;border-radius:13px;flex:0 0 auto;
+    background:linear-gradient(145deg,var(--teal),var(--teal-d) 55%,var(--purple-d));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 22px rgba(45,212,191,.18);
+  }
+  .mark svg{width:24px;height:24px;stroke:#05221f;fill:none;stroke-width:2}
+  .brand-name{font-weight:800;font-size:1.08rem;line-height:1.3}
+  .brand-sub{font-size:.8rem;color:var(--muted);line-height:1.4}
+  .ver-pill{
+    margin-inline-start:auto;
+    font-size:.78rem;color:#bff3ea;
+    border:1px solid rgba(45,212,191,.35);
+    background:rgba(45,212,191,.10);
+    padding:5px 13px;border-radius:999px;
+    white-space:nowrap;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:46px 0 10px;text-align:center}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.8rem;color:#c9b8ff;
+    background:rgba(124,58,237,.14);
+    border:1px solid rgba(167,139,250,.28);
+    padding:6px 14px;border-radius:999px;margin-bottom:22px;
+  }
+  .kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px rgba(45,212,191,.18)}
+  h1{
+    margin:0 0 16px;
+    font-size:clamp(2.1rem,6vw,3.4rem);
+    line-height:1.25;
+    font-weight:800;
+    letter-spacing:0;
+  }
+  h1 .grad{
+    background:linear-gradient(100deg,var(--teal),#7dd3fc 45%,var(--purple));
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+  }
+  .lede{
+    max-width:660px;margin:0 auto;
+    font-size:clamp(1rem,2.2vw,1.16rem);
+    color:#c3cee0;
+  }
+  .lede b{color:#fff;font-weight:700}
+
+  /* ---------- download ---------- */
+  .cta{margin:34px auto 0;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .btn-dl{
+    display:inline-flex;align-items:center;justify-content:center;gap:12px;
+    padding:17px 34px;border-radius:14px;
+    font-size:1.06rem;font-weight:800;color:#04120f;text-decoration:none;
+    background:linear-gradient(135deg,var(--teal) 0%,#34d399 42%,var(--purple) 100%);
+    box-shadow:0 14px 34px rgba(45,212,191,.22),0 4px 14px rgba(124,58,237,.22);
+    transition:transform .16s ease, box-shadow .16s ease;
+    max-width:100%;
+  }
+  .btn-dl:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(45,212,191,.3),0 6px 18px rgba(124,58,237,.3)}
+  .btn-dl:active{transform:translateY(0)}
+  .btn-dl svg{width:21px;height:21px;stroke:#04120f;fill:none;stroke-width:2.2;flex:0 0 auto}
+  .meta-line{font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+  .meta-line .sep{color:rgba(255,255,255,.22)}
+  .file-name{direction:ltr;unicode-bidi:embed;font-family:Consolas,"Courier New",monospace;font-size:.78rem;overflow-wrap:anywhere}
+
+  /* ---------- sections ---------- */
+  section{margin-top:64px}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .sec-head h2{margin:0;font-size:clamp(1.25rem,3vw,1.5rem);font-weight:800}
+  .sec-head .rule{flex:1 1 auto;height:1px;background:linear-gradient(to left,rgba(255,255,255,.14),transparent)}
+
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .card{
+    position:relative;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 20px;
+    overflow:hidden;
+    transition:border-color .18s ease, transform .18s ease, background .18s ease;
+  }
+  .card::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(160deg,rgba(45,212,191,.07),transparent 45%,rgba(124,58,237,.07));
+    opacity:0;transition:opacity .18s ease;
+  }
+  .card:hover{border-color:rgba(45,212,191,.32);transform:translateY(-3px);background:var(--panel-2)}
+  .card:hover::after{opacity:1}
+  .ico{
+    width:42px;height:42px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(45,212,191,.11);
+    border:1px solid rgba(45,212,191,.22);
+    margin-bottom:14px;
+  }
+  .ico svg{width:21px;height:21px;stroke:var(--teal);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{margin:0 0 7px;font-size:1.02rem;font-weight:700;line-height:1.5}
+  .card p{margin:0;font-size:.9rem;color:#a9b6ca;line-height:1.8}
+
+  /* ---------- requirements ---------- */
+  .reqs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .req{
+    display:flex;gap:12px;align-items:flex-start;
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:14px;padding:16px 18px;
+  }
+  .req .chk{
+    flex:0 0 auto;width:24px;height:24px;border-radius:50%;
+    background:rgba(45,212,191,.14);border:1px solid rgba(45,212,191,.35);
+    display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  .req .chk svg{width:13px;height:13px;stroke:var(--teal);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .req .t{font-weight:700;font-size:.95rem;line-height:1.5}
+  .req .d{font-size:.84rem;color:var(--muted);line-height:1.7}
+
+  /* ---------- notes ---------- */
+  .notes{
+    background:linear-gradient(170deg,rgba(124,58,237,.09),rgba(45,212,191,.05));
+    border:1px solid rgba(167,139,250,.2);
+    border-radius:var(--radius);
+    padding:24px 26px;
+  }
+  .notes h2{margin:0 0 14px;font-size:1.1rem;font-weight:800}
+  .notes ul{margin:0;padding:0;list-style:none;display:grid;gap:11px}
+  .notes li{position:relative;padding-inline-start:20px;font-size:.92rem;color:#bcc8da;line-height:1.85}
+  .notes li::before{
+    content:"";position:absolute;inset-inline-start:2px;top:.72em;
+    width:7px;height:7px;border-radius:50%;
+    background:linear-gradient(135deg,var(--teal),var(--purple));
+  }
+  code{
+    direction:ltr;unicode-bidi:embed;display:inline-block;
+    font-family:Consolas,"Courier New",monospace;font-size:.82rem;
+    background:rgba(255,255,255,.07);border:1px solid var(--line);
+    padding:1px 7px;border-radius:6px;color:#d8f5ef;
+  }
+
+  details.hash{
+    margin-top:18px;font-size:.82rem;color:var(--muted);
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;
+  }
+  details.hash summary{cursor:pointer;color:#c3cee0;outline:none}
+  details.hash .h{
+    display:block;margin-top:10px;direction:ltr;text-align:left;
+    font-family:Consolas,"Courier New",monospace;font-size:.74rem;
+    color:#9fe8dc;overflow-wrap:anywhere;line-height:1.7;
+  }
+
+  footer{
+    margin-top:60px;padding-top:22px;
+    border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
+    font-size:.82rem;color:var(--muted);
+  }
+  footer .ltr{direction:ltr;unicode-bidi:embed}
+
+  @media (max-width:900px){
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .reqs{grid-template-columns:1fr}
+  }
+  @media (max-width:620px){
+    .wrap{padding:0 16px 48px}
+    .cards{grid-template-columns:1fr}
+    .hero{padding-top:34px}
+    .btn-dl{width:100%;padding:16px 20px;font-size:1rem}
+    .ver-pill{margin-inline-start:0;order:3}
+    .notes{padding:20px 18px}
+    .meta-line{gap:6px 10px}
+    .meta-line .sep{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M5 8h14v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V8Z"/><circle cx="12" cy="13.5" r="2.2"/></svg>
+    </div>
+    <div>
+      <div class="brand-name">طبيب الأندرويد</div>
+      <div class="brand-sub">أداة ويندوز لإدارة وصيانة هواتف أندرويد</div>
+    </div>
+    <span class="ver-pill">الإصدار 2.1.0</span>
+  </header>
+
+  <main>
+    <div class="hero">
+      <span class="kicker"><span class="dot" aria-hidden="true"></span> ويندوز 10 / 11 · اتصال USB</span>
+      <h1>صيانة الموبايل من <span class="grad">على الكمبيوتر</span></h1>
+      <p class="lede">
+        <b>طبيب الأندرويد</b> أداة ويندوز لإدارة وصيانة هواتف أندرويد عبر USB:
+        فحص الجهاز وتقرير قبل وبعد الصيانة، مرآة الشاشة، نقل الملفات،
+        وإدارة التطبيقات، كل ده من واجهة عربية محلية على جهازك.
+      </p>
+
+      <div class="cta">
+        <a class="btn-dl" href="AndroidDoctor-2.1.0-73c24d6c.zip" download="AndroidDoctor-2.1.0.zip">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+          تحميل طبيب الأندرويد 2.1.0
+        </a>
+        <div class="meta-line">
+          <span>ملف ZIP</span><span class="sep">·</span>
+          <span>حوالي 160 كيلوبايت</span><span class="sep">·</span>
+          <span>ويندوز 10/11</span>
+        </div>
+        <div class="meta-line file-name">AndroidDoctor-2.1.0-73c24d6c.zip</div>
+      </div>
+    </div>
+
+    <section aria-labelledby="feat-h">
+      <div class="sec-head"><h2 id="feat-h">الأداة بتعمل إيه</h2><span class="rule"></span></div>
+      <div class="cards">
+
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M9 8h6M9 12h4"/><path d="M15 18.5h.01"/></svg>
+          </div>
+          <h3>فحص الجهاز وتقرير PDF</h3>
+          <p>تقرير بأمر شغل واحد: فحص قبل الصيانة وفحص بعدها لنفس الجهاز، وملف PDF فيه عدد السليم والتحذيرات والأعطال وجدول اللي اتغير بين الفحصين.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </div>
+          <h3>وضع الديسكتوب ومرآة الشاشة</h3>
+          <p>شاشة الموبايل في نافذة على الكمبيوتر، تتحكم فيها بالماوس والكيبورد، مع إحصائيات لايف وتحكم سريع ومدير ملفات.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg>
+          </div>
+          <h3>نقل الملفات والنسخ والاستعادة</h3>
+          <p>نقل من أندرويد لأندرويد بالكابل، ونسخة احتياطية برقم للتطبيقات وجهات الاتصال والرسائل وسجل المكالمات، مع الاستعادة.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z"/><path d="M4 7l8 4 8-4M12 21V11"/></svg>
+          </div>
+          <h3>إدارة التطبيقات وتثبيت APK/XAPK</h3>
+          <p>قايمة التطبيقات مع درجة أدلة وصلاحيات، تجميد وفك تجميد، وتثبيت ملفات APK أو حزم XAPK/APKS دفعة واحدة.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3>حظر باقات نوكس</h3>
+          <p>على أجهزة سامسونج بيعرض حزم Knox المثبتة ويعطّلها، وزرار يرجّعها زي ما كانت.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          </div>
+          <h3>سجل عمليات ووضع داكن</h3>
+          <p>كل عملية بتتكتب بسطر: الوقت والعملية ونجحت ولا فشلت، والسجل بيفضل بعد ما تقفل الأداة. والوضع الداكن بيتحفظ ويفتح معاك.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section aria-labelledby="req-h">
+      <div class="sec-head"><h2 id="req-h">المتطلبات</h2><span class="rule"></span></div>
+      <div class="reqs">
+        <div class="req">
+          <span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>
+          <div>
+            <div class="t">ويندوز 10 أو 11</div>
+            <div class="d">بيشتغل بالـPowerShell المدمج في ويندوز.</div>
+          </div>
+        </div>
+        <div class="req">
+          <span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>
+          <div>
+            <div class="t">ADB</div>
+            <div class="d">فولدر <code>platform-tools</code> جوه فولدر الأداة.</div>
+          </div>
+        </div>
+        <div class="req">
+          <span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>
+          <div>
+            <div class="t">تصحيح USB مفعّل</div>
+            <div class="d">من خيارات المطور، والموافقة على رسالة السماح.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="note-h">
+      <div class="notes">
+        <h2 id="note-h">قبل ما تبدأ</h2>
+        <ul>
+          <li>الأداة بتشتغل محلي على جهازك (بتفتح في المتصفح على <code>localhost:8787</code>) وبتتكلم مع الموبايل عبر ADB.</li>
+          <li>محتاجة فولدر <code>platform-tools</code> من صفحة أدوات أندرويد الرسمية، متحط جنب <code>start.bat</code>.</li>
+          <li>مرآة الشاشة في وضع الديسكتوب شغالة ببرنامج <code>scrcpy</code> المجاني، بتزّله مرة واحدة وتحطه في فولدر الأداة.</li>
+          <li>مفيش أي تطبيق بيتثبت على الموبايل، والتطبيقات المحمية بالنظام الأداة بترفض تلمسها.</li>
+        </ul>
+        <details class="hash">
+          <summary>بصمة الملف (SHA-256) للتحقق من التحميل</summary>
+          <span class="h">8e90955ae17c4131cd3e760abd4e7bdf95c5e3934de63f4ed9e475a52f480f0d</span>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>طبيب الأندرويد · الإصدار 2.1.0</span>
+    <span>أداة ويندوز محلية، مش خدمة أونلاين</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,375 @@
+{
+  "meta": {
+    "version": "1.0",
+    "updated": "2025-12",
+    "note": "قاعدة معرفة مبدئية لحزم الشركات المصنعة. كل بند فيه مصدره. confirmed=false يعني إن المعلومة مش متأكدة من مصدر رسمي — راجعها قبل أي تعطيل. التصنيف: safe (تعطيله آمن غالبًا)، caution (ممكن يأثر على وظيفة)، dangerous (متعطلهوش).",
+    "sources": {
+      "uad": "قائمة Universal Android Debloater المجتمعية — https://github.com/0x192/universal-android-debloater",
+      "miui": "قائمة MIUI debloat — https://github.com/KernelTruth/MIUI-debloat",
+      "hyperos": "قائمة HyperOS debloat — https://github.com/leechuanfeng/hyperos-debloat",
+      "community": "تقارير مستخدمين ومجتمعات صيانة (XDA ومنتديات ديبلوت) — غير متحقق منها رسميًا"
+    }
+  },
+  "packages": [
+    {
+      "package": "com.miui.msa.global",
+      "oem": "xiaomi",
+      "name": "خدمة إعلانات MIUI (MSA)",
+      "what": "خدمة إعلانات النظام في شاومي: بتغذي الإعلانات والتوصيات جوه تطبيقات النظام زي الموسيقى والملفات والثيمات.",
+      "tier": "caution",
+      "confirmed": true,
+      "source": "uad",
+      "breakIfDisabled": "ممكن تختفي توصيات جوه تطبيقات النظام، ومش بيتأثر شيء أساسي."
+    },
+    {
+      "package": "com.miui.systemAdSolution",
+      "oem": "xiaomi",
+      "name": "حل إعلانات النظام (نسخ MIUI القديمة)",
+      "what": "النسخة القديمة من خدمة إعلانات MIUI على إصدارات MIUI 11 وما قبلها.",
+      "tier": "caution",
+      "confirmed": true,
+      "source": "miui",
+      "breakIfDisabled": "مفيش تأثير معروف على وظائف أساسية."
+    },
+    {
+      "package": "com.xiaomi.mipicks",
+      "oem": "xiaomi",
+      "name": "GetApps (متجر شاومي)",
+      "what": "متجر تطبيقات شاومي، وبيعرض توصيات وإشعارات ترويجية.",
+      "tier": "caution",
+      "confirmed": true,
+      "source": "uad",
+      "breakIfDisabled": "مش هتقدر تحدّث تطبيقات شاومي من المتجر ده، وتحديثات النظام الرسمية بتفضل شغالة."
+    },
+    {
+      "package": "com.miui.analytics",
+      "oem": "xiaomi",
+      "name": "تحليلات MIUI",
+      "what": "جمع إحصاءات استخدام وبيانات تشخيص لشاومي.",
+      "tier": "safe",
+      "confirmed": true,
+      "source": "uad",
+      "breakIfDisabled": "مفيش تأثير على الاستخدام العادي."
+    },
+    {
+      "package": "com.miui.cloudservice",
+      "oem": "xiaomi",
+      "name": "خدمة سحابة شاومي",
+      "what": "نسخ احتياطي ومزامنة صور وجهات اتصال على سحابة شاومي.",
+      "tier": "caution",
+      "confirmed": true,
+      "source": "uad",
+      "breakIfDisabled": "هيوقف النسخ الاحتياطي والمزامنة على سحابة شاومي."
+    },
+    {
+      "package": "com.miui.securitycenter",
+      "oem": "xiaomi",
+      "name": "مركز الأمان (MIUI)",
+      "what": "مسؤول عن نافذة الصلاحيات وإدارة التطبيقات وتنظيف الذاكرة في MIUI.",
+      "tier": "dangerous",
+      "confirmed": true,
+      "source": "miui",
+      "breakIfDisabled": "ممكن تبوظ نافذة منح الصلاحيات وإدارة التطبيقات — متعطلهوش."
+    },
+    {
+      "package": "com.lbe.security.miui",
+      "oem": "xiaomi",
+      "name": "مدير صلاحيات MIUI",
+      "what": "مكوّن إدارة الصلاحيات الأساسي في MIUI.",
+      "tier": "dangerous",
+      "confirmed": true,
+      "source": "miui",
+      "breakIfDisabled": "منح الصلاحيات للتطبيقات ممكن يتوقف — متعطلهوش."
+    },
+    {
+      "package": "com.miui.home",
+      "oem": "xiaomi",
+      "name": "لانشر شاومي",
+      "what": "الشاشة الرئيسية الافتراضية في MIUI/HyperOS.",
+      "tier": "dangerous",
+      "confirmed": true,
+      "source": "miui",
+      "breakIfDisabled": "الشاشة الرئيسية هتختفي — الأداة مش هتعرض تعطيله أصلاً."
+    },
+    {
+      "package": "com.mi.globalbrowser",
+      "oem": "xiaomi",
+      "name": "متصفح Mi",
+      "what": "متصفح شاومي الافتراضي، وبيعرض صفحات توصيات وإشعارات.",
+      "tier": "safe",
+      "confirmed": true,
+      "source": "uad",
+      "breakIfDisabled": "لو هو المتصفح الافتراضي، حدد متصفح تاني قبله."
+    },
+    {
+      "package": "com.transsion.magazine",
+      "oem": "transsion",
+      "name": "مجلة القفل (Magazine)",
+      "what": "شاشة قفل بتعرض أخبار وإعلانات على أجهزة تكنو/إنفينكس، ومن أشهر مصادر الإعلانات المزعجة عليها.",
+      "tier": "caution",
+      "confirmed": true,
+      "source": "community",
+      "breakIfDisabled": "شاشة القفل هتفضل عادية من غير محتوى ترويجي."
+    },
+    {
+      "package": "com.transsion.phoenix",
+      "oem": "transsion",
+      "name": "متصفح Phoenix",
+      "what": "متصفح تكنو الافتراضي، بيفتح صفحات إعلانية وإشعارات ترويجية.",
+      "tier": "caution",
+      "confirmed": true,
+      "source": "community",
+      "breakIfDisabled": "لو هو المتصفح الافتراضي، حدد متصفح تاني الأول."
+    },
+    {
+      "package": "com.transsion.phonemaster",
+      "oem": "transsion",
+      "name": "Phone Master",
+      "what": "أداة تنظيف وتسريع من تكنو، بتعرض إعلانات وإشعارات.",
+      "tier": "caution",
+      "confirmed": true,
+      "source": "community",
+      "breakIfDisabled": "أدوات التنظيف بتاعة الشركة هتختفي، ومفيش تأثير على النظام."
+    },
+    {
+      "package": "com.transsion.hilauncher",
+      "oem": "transsion",
+      "name": "لانشر HiOS",
+      "what": "الشاشة الرئيسية على أجهزة تكنو/إنفينكس (HiOS).",
+      "tier": "dangerous",
+      "confirmed": true,
+      "source": "community",
+      "breakIfDisabled": "الشاشة الرئيسية هتختفي — متعطلهوش."
+    },
+    {
+      "package": "com.transsion.XOSLauncher",
+      "oem": "transsion",
+      "name": "لانشر XOS",
+      "what": "الشاشة الرئيسية على أجهزة XOS.",
+      "tier": "dangerous",
+      "confirmed": true,
+      "source": "community",
+      "breakIfDisabled": "الشاشة الرئيسية هتختفي — متعطلهوش."
+    },
+    {
+      "package": "com.transsion.carlcare",
+      "oem": "transsion",
+      "name": "Carlcare (دعم تكنو)",
+      "what": "تطبيق خدمة العملاء ومراكز الصيانة.",
+      "tier": "safe",
+      "confirmed": false,
+      "source": "community",
+      "breakIfDisabled": "هتفقد الوصول لمراكز الخدمة من الجهاز."
+    },
+    {
+      "package": "com.realme.as",
+      "oem": "realme",
+      "name": "الشاشة الذكية (Assistant)",
+      "what": "شاشة توصيات وأخبار على ريلمي (Smart Assistant) فيها محتوى ترويجي.",
+      "tier": "caution",
+      "confirmed": false,
+      "source": "community",
+      "breakIfDisabled": "الشاشة الإضافية هتفضل فاضية من المحتوى الترويجي."
+    },
+    {
+      "package": "com.heytap.browser",
+      "oem": "realme",
+      "name": "متصفح HeyTap",
+      "what": "المتصفح الافتراضي على ريلمي/أوبو، وبيعرض إشعارات وصفحات ترويجية.",
+      "tier": "safe",
+      "confirmed": true,
+      "source": "uad",
+      "breakIfDisabled": "حدد متصفح بديل قبل التعطيل."
+    },
+    {
+      "package": "com.heytap.market",
+      "oem": "realme",
+      "name": "متجر HeyTap",
+      "what": "متجر تطبيقات أوبو/ريلمي.",
+      "tier": "caution",
+      "confirmed": true,
+      "source": "uad",
+      "breakIfDisabled": "تحديثات تطبيقات المتجر هتتوقف."
+    },
+    {
+      "package": "com.coloros.phonemanager",
+      "oem": "realme",
+      "name": "مدير الهاتف (ColorOS)",
+      "what": "إدارة التخزين والصلاحيات والتنظيف في ColorOS/realme UI.",
+      "tier": "caution",
+      "confirmed": false,
+      "source": "community",
+      "breakIfDisabled": "ممكن تتأثر أدوات التنظيف وإدارة الصلاحيات."
+    },
+    {
+      "package": "com.samsung.android.app.spage",
+      "oem": "samsung",
+      "name": "Samsung Free / News",
+      "what": "لوحة محتوى وإعلانات على الشاشة الرئيسية في سامسونج.",
+      "tier": "safe",
+      "confirmed": true,
+      "source": "uad",
+      "breakIfDisabled": "اللوحة هتختفي، ومفيش تأثير على النظام."
+    },
+    {
+      "package": "com.samsung.android.game.gamehome",
+      "oem": "samsung",
+      "name": "Game Launcher",
+      "what": "مكتبة الألعاب وإعداداتها، وبيعرض توصيات ألعاب.",
+      "tier": "safe",
+      "confirmed": true,
+      "source": "uad",
+      "breakIfDisabled": "أدوات الألعاب هتختفي."
+    },
+    {
+      "package": "com.samsung.android.game.gametools",
+      "oem": "samsung",
+      "name": "Game Tools",
+      "what": "شريط أدوات أثناء اللعب.",
+      "tier": "safe",
+      "confirmed": true,
+      "source": "uad",
+      "breakIfDisabled": "الشريط اللي بيظهر وقت اللعب هيتشال."
+    },
+    {
+      "package": "com.samsung.android.bixby.agent",
+      "oem": "samsung",
+      "name": "Bixby",
+      "what": "مساعد سامسونج الصوتي.",
+      "tier": "caution",
+      "confirmed": true,
+      "source": "uad",
+      "breakIfDisabled": "زرار Bixby ممكن يفضل مش شغال."
+    },
+    {
+      "package": "com.sec.android.app.samsungapps",
+      "oem": "samsung",
+      "name": "Galaxy Store",
+      "what": "متجر سامسونج لتطبيقات وثيمات الشركة.",
+      "tier": "caution",
+      "confirmed": true,
+      "source": "uad",
+      "breakIfDisabled": "تحديثات تطبيقات سامسونج هتتوقف."
+    },
+    {
+      "package": "com.samsung.android.kgclient",
+      "oem": "samsung",
+      "name": "Knox Guard",
+      "what": "عميل Knox Guard لإدارة الأجهزة المؤجرة أو المموّلة.",
+      "tier": "dangerous",
+      "confirmed": true,
+      "source": "uad",
+      "breakIfDisabled": "ممكن يقفل الجهاز لو مربوط بخدمة تقسيط — متعطلهوش."
+    },
+    {
+      "package": "com.huawei.intelligent",
+      "oem": "huawei",
+      "name": "Huawei Assistant (HiBoard)",
+      "what": "لوحة توصيات وأخبار على شاشة هواوي، فيها محتوى ترويجي.",
+      "tier": "caution",
+      "confirmed": false,
+      "source": "community",
+      "breakIfDisabled": "اللوحة هتختفي من الشاشة الرئيسية."
+    },
+    {
+      "package": "com.huawei.browser",
+      "oem": "huawei",
+      "name": "متصفح هواوي",
+      "what": "المتصفح الافتراضي على أجهزة هواوي، وبيعرض صفحات وإشعارات ترويجية.",
+      "tier": "safe",
+      "confirmed": true,
+      "source": "uad",
+      "breakIfDisabled": "حدد متصفح بديل قبل التعطيل."
+    },
+    {
+      "package": "com.huawei.appmarket",
+      "oem": "huawei",
+      "name": "AppGallery",
+      "what": "متجر تطبيقات هواوي الرسمي.",
+      "tier": "caution",
+      "confirmed": true,
+      "source": "uad",
+      "breakIfDisabled": "تحديثات تطبيقات هواوي هتتوقف."
+    },
+    {
+      "package": "com.huawei.hwid",
+      "oem": "huawei",
+      "name": "معرف هواوي (Huawei ID)",
+      "what": "حساب هواوي الأساسي المستخدم في كل خدمات الجهاز.",
+      "tier": "dangerous",
+      "confirmed": true,
+      "source": "community",
+      "breakIfDisabled": "تسجيل الدخول وخدمات الحساب هتتوقف — متعطلهوش."
+    },
+    {
+      "package": "com.huawei.android.launcher",
+      "oem": "huawei",
+      "name": "لانشر هواوي",
+      "what": "الشاشة الرئيسية الافتراضية على هواوي.",
+      "tier": "dangerous",
+      "confirmed": true,
+      "source": "community",
+      "breakIfDisabled": "الشاشة الرئيسية هتختفي — متعطلهوش."
+    },
+    {
+      "package": "com.aura.oobe.samsung",
+      "oem": "samsung",
+      "name": "Aura / AppCloud (توصيات تثبيت)",
+      "what": "خدمة توصيات تطبيقات متثبتة مع النظام على أجهزة سامسونج، وبتظهر كإعلانات لتثبيت تطبيقات.",
+      "tier": "caution",
+      "confirmed": true,
+      "source": "community",
+      "breakIfDisabled": "توصيات التطبيقات هتختفي، ومفيش تأثير على وظائف أساسية."
+    },
+    {
+      "package": "com.aura.oobe.transsion",
+      "oem": "transsion",
+      "name": "Aura / AppCloud (توصيات تثبيت)",
+      "what": "نفس خدمة التوصيات على أجهزة تكنو/إنفينكس.",
+      "tier": "caution",
+      "confirmed": false,
+      "source": "community",
+      "breakIfDisabled": "توصيات التطبيقات هتختفي."
+    },
+    {
+      "package": "com.facebook.appmanager",
+      "oem": "any",
+      "name": "مدير تطبيقات فيسبوك",
+      "what": "مسؤول عن تحديث تطبيقات فيسبوك على أجهزة كتير، ومتثبت مع النظام مش من المتجر.",
+      "tier": "caution",
+      "confirmed": true,
+      "source": "community",
+      "breakIfDisabled": "تحديثات فيسبوك وماسنجر ممكن تتأثر. كونه متثبت مع النظام مش دليل إعلانات."
+    },
+    {
+      "package": "com.facebook.system",
+      "oem": "any",
+      "name": "خدمات نظام فيسبوك",
+      "what": "حزمة تثبيت مسبق لتطبيقات فيسبوك على أجهزة سامسونج وغيرها.",
+      "tier": "caution",
+      "confirmed": true,
+      "source": "community",
+      "breakIfDisabled": "ممكن يأثر على تثبيت/تحديث تطبيقات فيسبوك."
+    },
+    {
+      "package": "com.opera.max.oem",
+      "oem": "any",
+      "name": "Opera Max (متثبت مسبقًا)",
+      "what": "تطبيق ضغط بيانات متثبت مسبقًا على بعض الأجهزة، بيعرض إعلانات.",
+      "tier": "caution",
+      "confirmed": false,
+      "source": "community",
+      "breakIfDisabled": "ضغط البيانات هيتوقف، ومفيش تأثير على الشبكة نفسها."
+    },
+    {
+      "package": "com.facebook.katana",
+      "oem": "any",
+      "name": "فيسبوك",
+      "what": "تطبيق فيسبوك، ومتثبت مسبقًا مع النظام على أجهزة سامسونج وغيرها (المثبّت com.facebook.system). كونه متثبت مع النظام مش دليل إعلانات.",
+      "tier": "caution",
+      "confirmed": true,
+      "source": "community",
+      "breakIfDisabled": "لو عطّلته مش هتقدر تستخدم فيسبوك ولا تحدّثه من المتجر."
+    }
+  ]
+}
